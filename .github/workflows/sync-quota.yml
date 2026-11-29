@@ -102,6 +102,22 @@ jobs:
         if: always()
         run: |
           {
+            echo "## 投放通道"
+            if [ -n "$CLOUDRUN_ENV" ]; then
+              echo "- 微信云托管：已配置，见下方部署日志"
+            else
+              echo "- 微信云托管：**未配置**（缺 CLOUDRUN_ENV），小程序读不到今天的数据"
+            fi
+            if [ -n "$TCB_SECRET_ID" ]; then
+              echo "- 静态托管：已配置"
+            else
+              echo "- 静态托管：**未配置**（缺 TCB_SECRET_ID），线上文件不会更新"
+            fi
+            if [ -z "$CLOUDRUN_ENV" ] && [ -z "$TCB_SECRET_ID" ]; then
+              echo ""
+              echo "::warning::两个投放通道都没配置，本次抓取只提交到仓库，小程序线上数据不会更新"
+            fi
+            echo ""
             echo "## 抓取结果"
             echo '```'
             cat build.log 2>/dev/null || echo "无产物，抓取步骤可能已失败"
