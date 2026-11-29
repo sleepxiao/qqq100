@@ -18,7 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # 静态方案（当前默认）：配齐这三项，产物会自动上传到静态托管
+      # 云托管（当前目标）：配齐这两项后，「部署到微信云托管」步骤才会执行
+      CLOUDRUN_ENV: ${{ secrets.CLOUDRUN_ENV }}
+      WX_CLOUD_CLI_KEY: ${{ secrets.WX_CLOUD_CLI_KEY }}
+      # 静态方案（兜底）：配齐这三项，产物会额外上传到静态托管
       TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
       TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
       TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
@@ -70,8 +73,30 @@ jobs:
           python scripts/publish_static.py --source data/latest.json --out public --upload | tee static.log
 
       - name: 写入微信云开发数据库（备用方案）
-        if: env.WX_APPID != ''
+        if: env.WX_APPID != '' && env.WX_SECRET != ''
         run: python scripts/push_to_wxcloud.py data/latest.json | tee push.log
+
+      - name: 部署到微信云托管
+        id: cloudrun
+        if: env.CLOUDRUN_ENV != ''
+        run: |
+          set -euo pipefail
+          npm install -g @wxcloud/cli >/dev/null 2>&1
+          wxcloud login -a "$WX_APPID" -k "$WX_CLOUD_CLI_KEY"
+          # 服务只需建一次，已存在时会报重复，忽略即可
+          wxcloud service:create -e "$CLOUDRUN_ENV" -s nasdaq100 --isPublic || true
+          # 把当天产物放进构建上下文，数据随镜像发布，容器运行时不访问外部接口
+          rm -rf server/api && mkdir -p server/api && cp -r public/api/. server/api/
+          # 不加 --detach：等构建跑完再返回，构建失败能让这个 job 报红
+          wxcloud run:deploy \
+            --envId "$CLOUDRUN_ENV" \
+            --serviceName nasdaq100 \
+            --targetDir=server \
+            --dockerfile=Dockerfile \
+            --containerPort=80 \
+            --releaseType FULL \
+            --remark "data $(date -u +%F)" \
+            --noConfirm 2>&1 | tee cloudrun.log
 
       - name: 写入任务摘要
         if: always()
@@ -91,6 +116,12 @@ jobs:
               echo "## 云开发写入"
               echo '```'
               cat push.log
+              echo '```'
+            fi
+            if [ -f cloudrun.log ]; then
+              echo "## 云托管部署"
+              echo '```'
+              tail -40 cloudrun.log
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

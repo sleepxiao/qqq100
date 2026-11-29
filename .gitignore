@@ -15,3 +15,10 @@ __pycache__/
 
 # 静态站点构建产物（由 data/ 生成，不入库）
 public/
+
+# 云托管构建上下文里的数据副本（CI 从 public/api 复制而来，不入库）
+server/api/*
+!server/api/.gitkeep
+
+# 开发者工具的本机私有配置
+project.private.config.json
