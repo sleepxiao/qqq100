@@ -29,6 +29,10 @@
       {
         "value": ".github",
         "type": "folder"
+      },
+      {
+        "value": "cloudfunctions",
+        "type": "folder"
       }
     ],
     "include": []

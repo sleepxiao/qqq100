@@ -194,6 +194,59 @@ def fetch_ali(code):
 
 
 # ---------------------------------------------------------------- 纳指100 指数行情
+def index_from_quote(q):
+    """用实时快照重建「最近已收盘」的行情，作为 K 线不可用时的兜底。
+
+    东方财富的报价字段是整数并按 f59 指定小数位缩放：
+      f43 最新价 / f60 昨收 / f169 涨跌额 / f170 涨跌幅(%) / f86 行情时间 / f58 名称
+
+    收盘时间恒在 UTC 当天（约 18:00–21:00），因此用 f86 的 UTC 日期作为交易日
+    即可，不需要处理美国夏令时。若行情仍在跳动（盘中），此时 f43 是盘中价而非
+    收盘价，直接返回 None 交给上层沿用上一次的收盘快照。
+    """
+    d = (q or {}).get("data") or {}
+    try:
+        scale = 10 ** int(d.get("f59") or 2)
+        price = d.get("f43")
+        prev = d.get("f60")
+        pct = d.get("f170")
+        stamp = float(d.get("f86"))
+    except (TypeError, ValueError):
+        return None
+    if not price or not prev:
+        return None
+
+    now_ts = datetime.now(timezone.utc).timestamp()
+    if 0 <= now_ts - stamp < 240:  # 仍在盘中，没有「已收盘」可用
+        return None
+
+    close = float(price) / scale
+    prev_close = float(prev) / scale
+
+    # 自洽校验：涨跌幅必须与「收盘/昨收」互相吻合，否则说明 f59 小数位口径变了，
+    # 宁可返回 None 让上一次的收盘快照继续生效，也不要发布一组离谱的数字。
+    if prev_close <= 0 or close <= 0:
+        return None
+    derived = (close / prev_close - 1) * 100
+    if pct is not None and abs(derived - float(pct) / 100.0) > 1.0:
+        return None
+    if abs(derived) > 30:  # 单日涨跌超 30% 只可能是数据错位
+        return None
+
+    return {
+        "index_code": INDEX_CODE,
+        "index_name": d.get("f58") or INDEX_NAME,
+        "data_date": datetime.fromtimestamp(stamp, timezone.utc).date().isoformat(),
+        "close": round(close, 2),
+        "change_amount": round(close - prev_close, 2),
+        "pct": round(float(pct) / 100.0, 3) if pct is not None else None,
+        "prev_close": round(prev_close, 2),
+        "quote_at": datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
+        "intraday_skipped": False,
+        "source": "quote",
+    }
+
+
 def fetch_index():
     """最近一个「已收盘」交易日的纳斯达克100行情。
 
@@ -201,24 +254,36 @@ def fetch_index():
     「前一日涨跌幅」，所以此时要回退一行。判断依据是行情时间戳 f86：它仍在跟随
     当前时间跳动（差值在几分钟内）即为盘中，停住不动说明已收盘。
     """
+    # K 线是首选来源（带历史日期），但它会偶发被对端直接断开（云函数、机房 IP
+    # 都出现过），所以失败不再直接返回，而是留到后面用实时快照重建。
+    k = {}
     try:
-        q = http_get_json(
-            "https://push2.eastmoney.com/api/qt/stock/get?secid=%s"
-            "&fields=f43,f58,f59,f60,f86,f170&ut=fa5fd1943c7b386f172d6893dbfba10b"
-            % INDEX_SECID, referer="https://quote.eastmoney.com/") or {}
         k = http_get_json(
             "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=%s"
             "&klt=101&fqt=1&lmt=6&end=20500101&fields1=f1,f2,f3,f4"
             "&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"
             % INDEX_SECID, referer="https://quote.eastmoney.com/") or {}
     except Exception as e:  # noqa: BLE001
-        log("纳指100 行情抓取失败", e)
-        return None
+        log("纳指100 K线抓取失败，将尝试用实时快照重建：", e)
+
+    # 实时快照用于判断是否盘中；两个接口刻意分开，避免一个失败连带另一个。
+    try:
+        q = http_get_json(
+            "https://push2.eastmoney.com/api/qt/stock/get?secid=%s"
+            "&fields=f43,f58,f59,f60,f86,f170&ut=fa5fd1943c7b386f172d6893dbfba10b"
+            % INDEX_SECID, referer="https://quote.eastmoney.com/") or {}
+    except Exception as e:  # noqa: BLE001
+        log("纳指100 实时快照不可用：", e)
+        q = {}
+        if not k:
+            return None
 
     klines = (k.get("data") or {}).get("klines") or []
     if not klines:
-        log("纳指100 K线为空")
-        return None
+        # K 线接口偶发被断开（云函数与部分机房 IP 都遇到过），此时用实时快照
+        # 重建一份「最近已收盘」的快照，避免整块涨跌幅丢失。
+        log("纳指100 K线为空，改用实时快照重建")
+        return index_from_quote(q)
 
     stamp = (q.get("data") or {}).get("f86")
     intraday = False
