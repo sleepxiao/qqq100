@@ -1,0 +1,6 @@
+# 容器与 CI 相关文件必须保持 LF。
+# Windows 上 core.autocrlf=true 会把检出内容转成 CRLF，
+# Dockerfile 一旦带 CRLF，云托管构建会报 "unknown instruction"。
+server/** text eol=lf
+*.sh      text eol=lf
+*.yml     text eol=lf
