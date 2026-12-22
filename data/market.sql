@@ -1,2 +1,2 @@
-INSERT INTO market_snapshot (index_code,data_date,index_name,close,change_amount,pct,prev_close,quote_at) VALUES ('NDX100','2026-12-18','纳斯达克100',27826.76,420.47,1.53,27406.29,'2026-12-18T21:00:00+00:00')
+INSERT INTO market_snapshot (index_code,data_date,index_name,close,change_amount,pct,prev_close,quote_at) VALUES ('NDX100','2026-12-21','纳斯达克100',27897.92,71.16,0.26,27826.76,'2026-12-21T21:00:00+00:00')
 ON CONFLICT (index_code,data_date) DO UPDATE SET index_name=EXCLUDED.index_name,close=EXCLUDED.close,change_amount=EXCLUDED.change_amount,pct=EXCLUDED.pct,prev_close=EXCLUDED.prev_close,quote_at=EXCLUDED.quote_at,updated_at=now();
