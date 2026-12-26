@@ -1,17 +1,13 @@
 INSERT INTO fund_quota_daily (trade_date,fund_code,fund_name,company,share_class,currency,status,quota,quota_text,min_amount,nav,nav_date,raw_status,tt_status,tt_quota,ali_status,ali_quota,ali_min,ali_raw) VALUES
-('2026-12-25','018043','天弘纳斯达克100指数发起(QDII)A','天弘基金','A','CNY','suspended',NULL,'暂停',10.0,1.9199,'2026-12-24','暂停申购(单日投资上限100元)','suspended',NULL,'suspended',NULL,1.0,'暂停销售'),
-('2026-12-25','018966','汇添富纳斯达克100ETF发起式联接(QDII)人民币A','汇添富基金','A','CNY','suspended',NULL,'暂停',10.0,1.5277,'2026-12-23','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
-('2026-12-25','018967','汇添富纳斯达克100ETF发起式联接(QDII)人民币C','汇添富基金','C','CNY','suspended',NULL,'暂停',10.0,1.5074,'2026-12-23','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
-('2026-12-25','018968','汇添富纳斯达克100ETF发起式联接(QDII)美元现汇','汇添富基金',NULL,'USD','suspended',NULL,'暂停',10.0,1.6355,'2026-12-23','暂停申购(单日投资上限0.01元)','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','019172','摩根纳斯达克100指数(QDII)人民币A','摩根基金(中国)','A','CNY','suspended',NULL,'暂停',10.0,1.6443,'2026-12-23','暂停申购(单日投资上限1元)','suspended',NULL,'open',NULL,1.0,'正常申购'),
-('2026-12-25','019173','摩根纳斯达克100指数(QDII)人民币C','摩根基金(中国)','C','CNY','suspended',NULL,'暂停',10.0,1.6276,'2026-12-23','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
-('2026-12-25','019174','摩根纳斯达克100指数(QDII)美元现汇A','摩根基金(中国)','A','USD','suspended',NULL,'暂停',1.0,1.7517,'2026-12-23','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','019175','摩根纳斯达克100指数(QDII)美元现汇C','摩根基金(中国)','C','USD','suspended',NULL,'暂停',1.0,1.7423,'2026-12-23','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','019547','招商纳斯达克100ETF发起式联接(QDII)A','招商基金','A','CNY','suspended',NULL,'暂停',10.0,1.4932,'2026-12-24','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
-('2026-12-25','019738','宝盈纳斯达克100指数发起(QDII)A美元现汇','宝盈基金','A','USD','closed',NULL,'',1.0,NULL,NULL,'封闭期','closed',NULL,NULL,NULL,NULL,NULL),
-('2026-12-25','019739','宝盈纳斯达克100指数发起(QDII)C美元现汇','宝盈基金','C','USD','closed',NULL,'',1.0,NULL,NULL,'封闭期','closed',NULL,NULL,NULL,NULL,NULL),
-('2026-12-25','021778','广发纳指100ETF联接(QDII)人民币F','广发基金','F','CNY','suspended',NULL,'暂停',500.0,7.6035,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','021838','嘉实纳斯达克100ETF发起联接(QDII)I人民币','嘉实基金','I','CNY','suspended',NULL,'暂停',1.0,2.0392,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','024237','博时纳斯达克100ETF发起式联接(QDII)I人民币','博时基金','I','CNY','suspended',NULL,'暂停',1.0,1.9978,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
-('2026-12-25','040048','华安纳斯达克100ETF联接(QDII)A美元现汇','华安基金','A','USD','suspended',NULL,'暂停',NULL,1.1415,'2026-12-23','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售')
+('2026-12-26','019173','摩根纳斯达克100指数(QDII)人民币C','摩根基金(中国)','C','CNY','suspended',NULL,'暂停',10.0,1.634,'2026-12-24','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
+('2026-12-26','019548','招商纳斯达克100ETF发起式联接(QDII)C','招商基金','C','CNY','suspended',NULL,'暂停',10.0,1.4752,'2026-12-24','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,10.0,'暂停销售'),
+('2026-12-26','019738','宝盈纳斯达克100指数发起(QDII)A美元现汇','宝盈基金','A','USD','closed',NULL,'',1.0,NULL,NULL,'封闭期','closed',NULL,NULL,NULL,NULL,NULL),
+('2026-12-26','019739','宝盈纳斯达克100指数发起(QDII)C美元现汇','宝盈基金','C','USD','closed',NULL,'',1.0,NULL,NULL,'封闭期','closed',NULL,NULL,NULL,NULL,NULL),
+('2026-12-26','021000','南方纳斯达克100指数发起(QDII)I','南方基金','I','CNY','suspended',NULL,'暂停',10.0,2.1558,'2026-12-24','限大额','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
+('2026-12-26','021773','汇添富纳斯达克100ETF发起式联接(QDII)人民币E','汇添富基金','E','CNY','suspended',NULL,'暂停',10.0,1.5307,'2026-12-24','暂停申购(单日投资上限10元)','suspended',NULL,'suspended',NULL,1.0,'暂停销售'),
+('2026-12-26','021838','嘉实纳斯达克100ETF发起联接(QDII)I人民币','嘉实基金','I','CNY','suspended',NULL,'暂停',1.0,2.0392,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
+('2026-12-26','022525','天弘纳斯达克100指数发起(QDII)D','天弘基金','D','CNY','suspended',NULL,'暂停',0.1,1.8984,'2026-12-24','限大额','suspended',NULL,'open',NULL,1.0,'正常申购'),
+('2026-12-26','024237','博时纳斯达克100ETF发起式联接(QDII)I人民币','博时基金','I','CNY','suspended',NULL,'暂停',1.0,1.9978,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售'),
+('2026-12-26','040046','华安纳斯达克100ETF联接(QDII)A','华安基金','A','CNY','suspended',NULL,'暂停',5.0,7.6912,'2026-12-24','暂停申购(单日投资上限5元)','suspended',NULL,'suspended',NULL,1.0,'暂停销售'),
+('2026-12-26','040047','华安纳斯达克100ETF联接(QDII)A美元现钞','华安基金','A','USD','suspended',NULL,'暂停',NULL,1.1473,'2026-12-24','暂停申购','suspended',NULL,'unavailable',NULL,NULL,'不可售')
 ON CONFLICT (trade_date,fund_code) DO UPDATE SET fund_name=EXCLUDED.fund_name,company=EXCLUDED.company,share_class=EXCLUDED.share_class,currency=EXCLUDED.currency,status=EXCLUDED.status,quota=EXCLUDED.quota,quota_text=EXCLUDED.quota_text,min_amount=EXCLUDED.min_amount,nav=EXCLUDED.nav,nav_date=EXCLUDED.nav_date,raw_status=EXCLUDED.raw_status,tt_status=EXCLUDED.tt_status,tt_quota=EXCLUDED.tt_quota,ali_status=EXCLUDED.ali_status,ali_quota=EXCLUDED.ali_quota,ali_min=EXCLUDED.ali_min,ali_raw=EXCLUDED.ali_raw,updated_at=now();
